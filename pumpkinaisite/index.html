@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PumpkinAI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+      .font-luckiest-guy { font-family: 'Luckiest Guy', cursive; }
+      .font-montserrat { font-family: 'Montserrat', sans-serif; }
+      
+      .pumpkin-glow {
+        filter: drop-shadow(0 0 15px rgba(255, 144, 0, 0.7)) drop-shadow(0 0 30px rgba(255, 144, 0, 0.5));
+      }
+      .neon-orange-glow {
+        box-shadow: 0 0 5px #FF9000, 0 0 10px #FF9000, 0 0 15px #FF9000;
+        transition: box-shadow 0.3s ease-in-out;
+      }
+      .neon-orange-glow:hover {
+        box-shadow: 0 0 8px #FF9000, 0 0 15px #FF9000, 0 0 25px #FF9000;
+      }
+      .text-neon-orange {
+        text-shadow: 0 0 5px #FF9000, 0 0 10px #FF9000;
+      }
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .animate-fade-in {
+        animation: fadeIn 0.5s ease-out forwards;
+      }
+      @keyframes pulseGlow {
+        0% { filter: drop-shadow(0 0 15px rgba(255, 144, 0, 0.7)) drop-shadow(0 0 30px rgba(255, 144, 0, 0.5)); }
+        50% { filter: drop-shadow(0 0 25px rgba(255, 165, 0, 1)) drop-shadow(0 0 50px rgba(255, 165, 0, 0.7)); }
+        100% { filter: drop-shadow(0 0 15px rgba(255, 144, 0, 0.7)) drop-shadow(0 0 30px rgba(255, 144, 0, 0.5)); }
+      }
+      .summoning-glow {
+        animation: pulseGlow 1s ease-in-out;
+      }
+      @keyframes floatUp {
+        0% {
+            transform: translateY(0);
+            opacity: 0;
+        }
+        10%, 90% {
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(-100vh);
+            opacity: 0;
+        }
+      }
+      @keyframes fly-tl-br {
+        0% { top: -10%; left: -10%; transform: rotate(20deg) scale(0.8); }
+        100% { top: 110%; left: 110%; transform: rotate(-20deg) scale(1.2); }
+      }
+      @keyframes fly-tr-bl {
+        0% { top: -10%; right: -10%; transform: rotate(-20deg) scale(1); }
+        100% { top: 110%; right: 110%; transform: rotate(20deg) scale(0.8); }
+      }
+      .pumpkin-trail-particle {
+        position: absolute;
+        user-select: none;
+        pointer-events: none;
+        transform: translate(-50%, -50%);
+        animation-name: fallAndFade;
+        animation-timing-function: ease-out;
+        animation-fill-mode: forwards;
+      }
+      
+      @keyframes fallAndFade {
+        0% {
+          transform: translate(-50%, -50%) scale(0.5);
+          opacity: 1;
+        }
+        20% {
+          transform: translate(-50%, -100%) scale(1);
+          opacity: 1;
+        }
+        100% {
+          transform: translate(-50%, 100px) scale(0.4) rotate(45deg);
+          opacity: 0;
+        }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.25.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
